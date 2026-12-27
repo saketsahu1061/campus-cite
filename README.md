@@ -60,7 +60,7 @@ Ollama is the free app that runs the AI brain (`phi4-mini:3.8b`) right on your c
   3. Unzip/extract the downloaded folder somewhere easy to find, like your **Desktop** (rename it to `campus-cite` if you like).
 - **If you already use Git:**
   ```bash
-  git clone <your-repo-url>
+  git clone https://github.com/saketsahu1061/campus-cite
   cd campus-cite
   ```
 
@@ -153,9 +153,7 @@ We ran a fair comparison changing **only** the search method (old meaning-only `
 | Average reply time | 2.95s | 3.81s |
 | Peak memory used (Python + Ollama) | 3.57 GB | **3.27 GB** |
 
-![Retrieval Ablation Summary](outputs/part_b_rag_comparison.png)
-![Binary Abstention Report](outputs/part_b_abstention_report.png)
-![Gate Calibration and Telemetry](outputs/part_b_latency_and_gate.png)
+
 
 For the full grading breakdown, failure examples, and planned next improvements, see `PART_B_REPORT.md`.
 
