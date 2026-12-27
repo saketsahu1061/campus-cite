@@ -12,6 +12,7 @@ Best of all:
 ---
 
 ## How It Works
+Demo video link: https://drive.google.com/drive/folders/12X7JbN8nOp1b1AxMFC3cAnP6Y7-bcODJ?usp=sharing
 
 1. **Drop in a syllabus PDF** (`data/aicte_aids.pdf`, the AICTE B.Tech AI & Data Science Model Curriculum).
 2. **CampusCite reads and indexes it once** by breaking every page into small, bite-sized notes so it can search them quickly.
