@@ -1,170 +1,112 @@
-# CampusCite
+CampusCite
 
-**Your private, offline syllabus assistant.**
+Your private, offline syllabus assistant.
 
-Have a giant 157-page college syllabus PDF and don't want to scroll through it for ten minutes just to find one course code, credit count, or list of textbooks? **CampusCite** lets you ask questions in plain English—like a helpful librarian sitting right on your laptop—and replies with the exact PDF page numbers so you can double-check every answer yourself.
+Got a massive 157-page college syllabus PDF? Scrolling through it for ten minutes just to track down one course code, credit count, or textbook list is tedious. CampusCite solves that. It's like having a helpful librarian sitting right on your laptop. Ask questions in plain English and get back the exact PDF page numbers so you can verify everything yourself.
 
-Best of all:
-- **Private & offline:** Once set up, it runs completely on your own computer. No API keys, no paid accounts, and no internet needed to ask questions.
-- **Honest when it doesn't know:** If a question isn't inside the syllabus PDF (like tuition fees or exam dates), it says `"Not found in the provided document."` instead of making something up.
-- **Show-your-work receipts:** Every answer comes with expandable snippets straight from the PDF so you can verify it yourself.
+Here's what makes it great:
 
----
+- Private and offline. Once you've set it up, it runs entirely on your computer. You won't need API keys, paid subscriptions, or even the internet to ask questions.
+- Honest when it doesn't know. When something isn't in the syllabus PDF, like tuition costs or exam schedules, it tells you. It says "Not found in the provided document." instead of making things up.
+- Show-your-work receipts. Each answer includes expandable snippets pulled straight from the PDF. You can verify it yourself.
 
-## How It Works (Without the Jargon)
+How It Works
 
-1. **You drop in a syllabus PDF** (`data/aicte_aids.pdf`, the AICTE B.Tech AI & Data Science Model Curriculum).
-2. **CampusCite reads and indexes it once** by breaking every page into small, bite-sized notes so it can search them quickly.
-3. **You ask a question.** It searches using two methods at the same time—matching exact words/course codes *and* matching meaning (called **hybrid search**)—then pulls the 5 most relevant notes.
-4. **A safety check runs first.** If nothing in the PDF looks closely related (and there's no exact course code match), it immediately says it couldn't find the answer.
-5. **A small local AI (`phi4-mini`) writes the answer** using *only* those notes, along with the page references.
+Here's the basic flow. First, you drop in a syllabus PDF, like `data/aicte_aids.pdf`, which contains the AICTE B.Tech AI and Data Science Model Curriculum. CampusCite reads and indexes it one time. It breaks every page into small, easy-to-search notes. Then you ask a question. It searches using two methods at once. That means matching exact words and course codes plus matching the overall meaning, which is called hybrid search. It pulls the five most relevant notes. A safety check runs before anything else. If nothing in the PDF looks closely related and there's no exact course code match, it tells you right away it couldn't find the answer. Finally, a small local AI called phi4-mini writes the answer. It uses only those notes and includes the page references.
 
----
+What You Need Before Starting
 
-## What You Need Before Starting
+Make sure your laptop or desktop has at least eight gigabytes of RAM and about five gigabytes of free disk space. You'll need an internet connection, but only for the initial setup. You'll download Python, Ollama, and two small AI models during that time. After that, everything runs offline. The app works on Windows, Mac, and Linux.
 
-- A laptop or desktop with **at least 8 GB of RAM** and **about 5 GB of free disk space**.
-- An internet connection **only for the one-time setup** (to download Python, Ollama, and the two small AI models).
-- Works on **Windows**, **Mac**, and **Linux**.
+Step-by-Step Setup
 
----
+Step 1: Install Python
 
-## Step-by-Step Setup (No Coding Background Needed)
+Python is the free program that powers the app.
 
-### Step 1: Install Python
-Python is the free program that runs the app.
-1. Go to [python.org/downloads](https://www.python.org/downloads/) and download **Python 3.12** (or newer).
-2. Run the installer.
-   - **Important for Windows users:** On the very first screen of the installer, tick the checkbox that says **"Add Python to PATH"** before clicking *Install Now*.
-   - **Mac users:** Just follow the normal installer prompts.
+1. Go to python.org/downloads and download Python 3.12 or anything newer.
+2. Run the installer. This is crucial for Windows users: on the first screen of the installer, check the box that says "Add Python to PATH" before clicking Install Now. Mac users should just follow the standard installer prompts.
 
-### Step 2: Install Ollama & Download the AI Model
-Ollama is the free app that runs the AI brain (`phi4-mini:3.8b`) right on your computer.
-*(This model isn't stored on GitHub because it's around 2.5 GB, so Ollama downloads it for you once.)*
+Step 2: Install Ollama and Download the AI Model
 
-1. Go to [ollama.com/download](https://ollama.com/download) and install Ollama for your computer.
-2. **Open the Ollama app** once after installing so it runs quietly in the background (you'll see a small llama icon in your Mac menu bar or Windows system tray).
-3. Open your computer's text window (called a Terminal or Command Prompt):
-   - **Mac:** Press `Cmd + Space`, type **Terminal**, and press `Enter`.
-   - **Windows:** Press the `Windows` key, type **Command Prompt**, and press `Enter`.
-4. Copy and paste this single line, then press `Enter`:
-   ```bash
-   ollama pull phi4-mini:3.8b
-   ```
-5. Wait until it finishes downloading (takes a few minutes depending on your Wi-Fi). You only have to do this once.
+Ollama is the free application that runs the AI brain, phi4-mini:3.8b, directly on your computer. The model isn't on GitHub because it's roughly two and a half gigabytes, so Ollama downloads it for you one time.
 
-### Step 3: Download This Project
-- **Easiest way (no Git needed):**
-  1. Click the green **Code** button at the top of this GitHub page.
-  2. Click **Download ZIP**.
-  3. Unzip/extract the downloaded folder somewhere easy to find, like your **Desktop** (rename it to `campus-cite` if you like).
-- **If you already use Git:**
-  ```bash
-  git clone <your-repo-url>
-  cd campus-cite
-  ```
+1. Go to ollama.com/download and install Ollama for your operating system.
+2. After installing, open the Ollama app once so it runs quietly in the background. You'll notice a small llama icon in your Mac menu bar or Windows system tray.
+3. Open your computer's text window, which is called a Terminal on Mac or Command Prompt on Windows. Mac users should press Cmd and Space, type Terminal, and press Enter. Windows users should press the Windows key, type Command Prompt, and press Enter.
+4. Copy this single line and paste it in, then press Enter:
 
-### Step 4: Open Your Terminal Inside the Project Folder
-- **Windows:** Open the `campus-cite` folder, click the address bar at the top, type `cmd`, and press `Enter`.
-- **Mac:** Right-click the `campus-cite` folder in Finder and pick **New Terminal at Folder** (or open Terminal, type `cd ` with a space after it, drag the folder into the Terminal window, and press `Enter`).
+ollama pull phi4-mini:3.8b
 
-### Step 5: Install the Helper Packages (One-Time)
-Copy and paste the line for your computer and press `Enter`:
+5. Wait while it downloads. This takes a few minutes depending on your Wi-Fi speed. You only need to do this once.
 
-- **Mac / Linux:**
-  ```bash
-  python3 -m pip install -r requirements.txt
-  ```
-- **Windows:**
-  ```bash
-  python -m pip install -r requirements.txt
-  ```
-*(Wait until the text stops scrolling—it may take 1 to 3 minutes.)*
+Step 3: Download This Project
 
-### Step 6: Start CampusCite!
-Make sure the **Ollama app is still open in the background**, then run:
+The easiest approach requires no Git knowledge.
 
-- **Mac / Linux:**
-  ```bash
-  python3 -m streamlit run app.py
-  ```
-- **Windows:**
-  ```bash
-  python -m streamlit run app.py
-  ```
+1. Click the green Code button near the top of this GitHub page.
+2. Click Download ZIP.
+3. Unzip or extract the folder somewhere convenient, perhaps your Desktop. Feel free to rename it to campus-cite if you prefer.
 
-**What happens on the very first launch:**
-- Your browser will automatically open `http://localhost:8501`.
-- The app automatically downloads the tiny search helper model (`BAAI/bge-small-en-v1.5`, around 130 MB — not stored on GitHub) and builds a searchable index of the PDF. That first load takes roughly 1–2 minutes.
-- **Every time after that:** Just open Ollama, run Step 6, and it opens in seconds—even with Wi-Fi turned off.
+Alternatively, if you're already familiar with Git:
 
-To **stop the app**, click back inside the Terminal window and press `Ctrl + C`.
+git clone <your-repo-url>
+cd campus-cite
 
----
+Step 4: Open Your Terminal Inside the Project Folder
 
-## Try Asking These First
+Windows users should open the campus-cite folder, click the address bar at the top, type cmd, and press Enter. Mac users can right-click the campus-cite folder in Finder and select New Terminal at Folder. Another option for Mac is opening Terminal, typing cd with a space, dragging the folder into the Terminal window, and pressing Enter.
 
-- `What are the objectives of BS102?`
-- `How many credits does PC203 have assigned?`
-- `What topics are covered in Module V of HS301?`
-- `What is the course code for Applied AI?`
-- `What is the semester tuition fee for the B.Tech in AI and Data Science program?` *(tests that it honestly refuses when something isn't in the PDF)*
+Step 5: Install the Helper Packages (One-Time)
 
-Inside the app, you can also switch between **hybrid** (recommended) and **dense** (older baseline) in the left sidebar, and click **View source passages** under any answer to read the exact PDF text it pulled from.
+Copy the line matching your computer type and paste it, then press Enter:
 
----
+For Mac and Linux:
 
-## If Something Goes Wrong
+python3 -m pip install -r requirements.txt
 
-| What you see | How to fix it |
-| :--- | :--- |
-| **"Ollama isn't running"** | Open the Ollama app from your Start menu / Applications folder, wait a few seconds, and click **Ask** again. |
-| **"Model 'phi4-mini:3.8b' not found"** | Run `ollama pull phi4-mini:3.8b` in Terminal and wait for it to finish. |
-| **`'python3' is not recognized`** (Windows) | Use `python` instead of `python3` in Steps 5 and 6. |
-| **`'python' is not recognized`** (Windows) | Re-run the Python installer and make sure **"Add Python to PATH"** is checked. |
-| **Blank page in the browser** | Wait 10–15 seconds for the models to load on first launch, then refresh the page. |
-| **Slow replies** | First answer takes a bit longer while the model wakes up; after that, answers usually take ~2–6 seconds on a modern laptop CPU. |
+For Windows:
 
----
+python -m pip install -r requirements.txt
 
-## What's Inside This Folder
+Wait until the text stops scrolling. The process usually takes one to three minutes.
 
-- `app.py` — The web app you interact with in your browser.
-- `eval.py` — Script that tests the system against 25 quiz questions and saves the results.
-- `src/` — The behind-the-scenes logic (PDF reading, hybrid search, AI prompting, and logging).
-- `data/aicte_aids.pdf` — The 157-page AICTE B.Tech AI & DS Model Curriculum PDF.
-- `data/calibration_qs.json` — 6 practice questions used to pick the safety-check cutoff (`0.70`).
-- `data/eval_qs.json` — 25 test questions (10 easy, 10 hard, 5 unanswerable).
-- `outputs/` — Saved evaluation spreadsheets, charts, and `query_log.csv` (which keeps a log of every question asked in the app).
+Step 6: Start CampusCite
 
----
+Make sure Ollama is still open in the background. Then run the right command for your system:
 
-## Quick Test Results (25-Question Evaluation)
+For Mac and Linux:
 
-We ran a fair comparison changing **only** the search method (old meaning-only `dense` vs. new `hybrid` with exact course-code boost), keeping everything else identical (`phi4-mini:3.8b`, `bge-small-en-v1.5`, top `5` passages, safety cutoff `0.70`).
+python3 -m streamlit run app.py
 
-| Check | Old (`dense`) | New (`hybrid`) |
-| :--- | :---: | :---: |
-| Fully correct answers (out of 25) | 11 (44%) | **14 (56%)** |
-| Weighted score (counting partial answers as 0.5) | 11.5 (46%) | **15.0 (60%)** |
-| Correctly refused unanswerable questions (Q21–25) | 5 / 5 | **5 / 5** |
-| Unnecessarily refused answerable questions (Q1–20) | 8 / 20 | **4 / 20** |
-| Abstention accuracy (answer vs. refuse) | 68% | **84%** |
-| Average reply time | 2.95s | 3.81s |
-| Peak memory used (Python + Ollama) | 3.57 GB | **3.27 GB** |
+For Windows:
 
-![Retrieval Ablation Summary](outputs/part_b_rag_comparison.png)
-![Binary Abstention Report](outputs/part_b_abstention_report.png)
-![Gate Calibration and Telemetry](outputs/part_b_latency_and_gate.png)
+python -m streamlit run app.py
 
-For the full grading breakdown, failure examples, and planned next improvements, see `PART_B_REPORT.md`.
+Here's what happens on your very first launch. Your browser automatically opens http://localhost:8501. The app downloads the small search helper model, which is BAAI/bge-small-en-v1.5 at around one hundred thirty megabytes. It's not on GitHub. The app then builds a searchable index of the PDF. That initial load usually takes about one to two minutes. Every time after that, just open Ollama, run Step 6, and it opens in seconds. Wi-Fi isn't even required. To stop the app, go back to the Terminal window and press Ctrl and C.
 
----
+Try Asking These First
 
-## Optional: Re-running the 25-Question Test Yourself
+What are the objectives of BS102? How many credits does PC203 have? What topics are covered in Module V of HS301? What is the course code for Applied AI? Finally, ask what the semester tuition fee is for the B.Tech in AI and Data Science program. That last one tests whether the system honestly refuses to answer when information isn't in the PDF.
 
-If you want to reproduce the CSV results (takes a few minutes with Ollama running):
-- **Mac / Linux:** `python3 eval.py`
-- **Windows:** `python eval.py`
+Inside the app, you're able to switch between hybrid, which is recommended, and dense, which is an older baseline approach. You can find this in the left sidebar. Click View source passages underneath any answer to read the actual PDF text it retrieved.
 
-This generates `outputs/eval_dense.csv` and `outputs/eval_hybrid.csv`.
+If Something Goes Wrong
+
+When you see "Ollama isn't running," just open the Ollama app from your Start menu or Applications folder, wait several seconds, and click Ask again. If you get "Model 'phi4-mini:3.8b' not found," run ollama pull phi4-mini:3.8b in Terminal and wait for it to complete. Windows users who encounter "'python3' is not recognized" should use python instead of python3 in Steps 5 and 6. For "'python' is not recognized" on Windows, reinstall Python and make sure "Add Python to PATH" is selected. A blank page in the browser usually means you should wait ten to fifteen seconds for models to load on first launch, then refresh. Slow replies are typical. The first answer takes longer while the model starts up. After that, replies typically arrive in two to six seconds on modern laptop processors.
+
+What's Inside This Folder
+
+The app.py file is the web app you interact with in your browser. eval.py is a script that tests the system against twenty five quiz questions and saves results. The src folder contains behind-the-scenes logic covering PDF reading, hybrid search, AI prompting, and logging. You'll find data/aicte_aids.pdf, the full one hundred fifty seven page AICTE B.Tech AI and DS Model Curriculum PDF. There's also data/calibration_qs.json, which holds six practice questions used to determine the safety check cutoff at 0.70. The file data/eval_qs.json contains twenty five test questions split into ten easy, ten hard, and five unanswerable. Finally, the outputs folder stores saved evaluation spreadsheets, charts, and query_log.csv, which records every question asked in the app.
+
+Quick Test Results (25-Question Evaluation)
+
+We conducted a fair comparison by changing only the search method. The old approach used meaning-only dense search while the new one uses hybrid with exact course code boost. Everything else stayed the same: phi4-mini:3.8b, bge-small-en-v1.5, top five passages, and safety cutoff 0.70.
+
+Fully correct answers out of twenty five scored eleven for the old dense method and fourteen for the new hybrid approach. The weighted score, counting partial answers as 0.5, was 11.5 for dense and 15.0 for hybrid. Both methods correctly refused all five unanswerable questions from Q21 through Q25. For answerable questions in Q1 through Q20, dense unnecessarily refused eight answers while hybrid refused only four. The abstention accuracy, measuring answer versus refuse decisions, was 68 percent for dense and 84 percent for hybrid. Average reply time was 2.95 seconds for dense and 3.81 seconds for hybrid. Peak memory usage combining Python and Ollama was 3.57 gigabytes for dense and 3.27 gigabytes for hybrid.
+
+For complete grading details, failure examples, and planned improvements, check PART_B_REPORT.md.
+
+Optional: Re-running the 25-Question Test Yourself
+
+Want to reproduce the CSV results yourself? It takes a few minutes with Ollama running. Mac and Linux users should run python3 eval.py. Windows users should run python eval.py. This creates outputs/eval_dense.csv and outputs/eval_hybrid.csv.
