@@ -1,0 +1,33 @@
+timestamp,question,answer,cited_pages,refused,latency_s
+2026-12-27T11:59:57+00:00,What is the total number of credits for B.Tech in AI and Data Science?,The total number of credits for B.Tech in AI and Data Science is 163.,"15,17,19",False,7.06
+2026-12-27T12:16:57+00:00,What is the total number of credits for B.Tech in AI and Data Science?,The total number of credits for B.Tech in AI and Data Science is 163.,"15,17,19",False,4.8
+2026-12-27T12:19:30+00:00,What is the total number of credits for B.Tech in AI and Data Science?,The total number of credits for B.Tech in AI and Data Science is 163.,"15,17,19",False,0.61
+2026-12-27T12:19:37+00:00,How many credits are assigned for English HS102?,"According to the provided passage [Page 16], the course code HS102 English is assigned 3 credits.","16,25,60",False,3.67
+2026-12-27T12:19:37+00:00,What is the semester tuition fee for B.Tech in AI and Data Science?,Not found in the provided document.,,True,0.04
+2026-12-27T13:03:15+00:00,which subject has subject code PS209,Not found in the provided document.,,True,0.02
+2026-12-27T13:04:03+00:00,which course has course code PC203,Not found in the provided document.,,True,5.97
+2026-12-27T13:04:41+00:00,which subject has course code PC203,Not found in the provided document.,,True,0.04
+2026-12-27T13:04:42+00:00,which subject has course code PC203,Not found in the provided document.,,True,0.03
+2026-12-27T13:04:43+00:00,which subject has course code PC203,Not found in the provided document.,,True,0.03
+2026-12-27T13:04:46+00:00,which subject has course code PC203,Not found in the provided document.,,True,0.03
+2026-12-27T13:04:46+00:00,which subject has course code PC203,Not found in the provided document.,,True,0.01
+2026-12-27T13:04:46+00:00,which subject has course code PC203,Not found in the provided document.,,True,0.01
+2026-12-27T13:04:52+00:00,which subject has course code PC203,PC203,"16,80,81",False,2.61
+2026-12-27T13:05:01+00:00,which subject has course code PC203,PC203,"16,80,81",False,0.16
+2026-12-27T13:05:13+00:00,subject with course code PC203,PC203,"16,25,121",False,2.49
+2026-12-27T13:06:29+00:00,"""What is the course title for course code PC203?""",Not found in the provided document.,,True,0.01
+2026-12-27T13:06:35+00:00,What is the course title for course code PC203?,Not found in the provided document.,,True,0.03
+2026-12-27T13:06:36+00:00,What is the course title for course code PC203?,Not found in the provided document.,,True,0.03
+2026-12-27T13:06:36+00:00,What is the course title for course code PC203?,Not found in the provided document.,,True,0.01
+2026-12-27T13:06:37+00:00,What is the course title for course code PC203?,Not found in the provided document.,,True,0.01
+2026-12-27T13:06:45+00:00,What is the course title for course code PC203?,Not found in the provided document.,,True,0.03
+2026-12-27T13:06:45+00:00,What is the course title for course code PC203?,Not found in the provided document.,,True,0.03
+2026-12-27T13:06:49+00:00,What is the course title for course code PC203?,Not found in the provided document.,,True,0.03
+2026-12-27T13:07:20+00:00,What is the course title for course code PC203?,Not found in the provided document.,,True,0.03
+2026-12-27T13:07:21+00:00,What is the course title for course code PC203?,Not found in the provided document.,,True,0.03
+2026-12-27T13:09:26+00:00,What is the course title for course code PC203?,Digital Signal Processing [Page 81],"17,25,81",False,3.65
+2026-12-27T13:10:41+00:00,List All subjects from semester V,Not found in the provided document.,,True,0.03
+2026-12-27T13:10:43+00:00,List All subjects from semester V,Not found in the provided document.,,True,0.03
+2026-12-27T13:10:43+00:00,List All subjects from semester V,Not found in the provided document.,,True,0.02
+2026-12-27T13:12:30+00:00,List All subjects from semester V,Not found in the provided document.,,True,0.03
+2026-12-27T13:13:30+00:00,what is course objective for semester I,Not found in the provided document.,,True,0.03

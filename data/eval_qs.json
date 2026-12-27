@@ -1,0 +1,152 @@
+[
+  {
+    "question": "Which semester includes course English?",
+    "difficulty": "easy",
+    "expected_answer": "Semester II",
+    "answerable": true
+  },
+  {
+    "question": "What are the objectives of BS102?",
+    "difficulty": "easy",
+    "expected_answer": "To acquaint students with basic concepts of chemistry relevant to industry and engineering, enabling them to explain chemistry-related problems and understand new R&D-oriented technological developments.",
+    "answerable": true
+  },
+  {
+    "question": "Which semester includes course Introduction to Data Structure and Algorithms?",
+    "difficulty": "easy",
+    "expected_answer": "Semester III",
+    "answerable": true
+  },
+  {
+    "question": "Which semester includes course Discrete Mathematics?",
+    "difficulty": "easy",
+    "expected_answer": "Semester III",
+    "answerable": true
+  },
+  {
+    "question": "What is the Appendix -II name?",
+    "difficulty": "easy",
+    "expected_answer": "A Guide to Induction Program",
+    "answerable": true
+  },
+  {
+    "question": "Which subject course code is AU202",
+    "difficulty": "easy",
+    "expected_answer": "Environmental Science",
+    "answerable": true
+  },
+  {
+    "question": "What is course code of Lab on Software Tools and Techniques",
+    "difficulty": "easy",
+    "expected_answer": "PC209",
+    "answerable": true
+  },
+  {
+    "question": "What is cource category of Computer Organization and Design",
+    "difficulty": "easy",
+    "expected_answer": "PC",
+    "answerable": true
+  },
+  {
+    "question": "How many credits does PC203 have assigned",
+    "difficulty": "easy",
+    "expected_answer": "3",
+    "answerable": true
+  },
+  {
+    "question": "What is the course code for Applied AI?",
+    "difficulty": "easy",
+    "expected_answer": "PC305",
+    "answerable": true
+  },
+  {
+    "question": "What topics are covered in Module V of HS301?",
+    "difficulty": "hard",
+    "expected_answer": "Financing methods available for start-ups in India, Communication of Ideas to potential investors (Investor Pitch), and Patenting and Licenses.",
+    "answerable": true
+  },
+  {
+    "question": "How many total credits are allocated to Program Core Courses in the UG program credit breakup table?",
+    "difficulty": "hard",
+    "expected_answer": "54 credits",
+    "answerable": true
+  },
+  {
+    "question": "What is the L-T-P-C breakdown for PC303?",
+    "difficulty": "hard",
+    "expected_answer": "L: 3, T: 0, P: 3, Credits: 4.5",
+    "answerable": true
+  },
+  {
+    "question": "What is the suggestive internal assessment versus end semester exam weightage for practical courses, and what is the minimum passing requirement?",
+    "difficulty": "hard",
+    "expected_answer": "60% internal assessment and 40% end semester exam; students must obtain at least 40% marks individually in both.",
+    "answerable": true
+  },
+  {
+    "question": "Which textbook by William Stallings is listed for PC302?",
+    "difficulty": "hard",
+    "expected_answer": "Cryptography and Network Security: Principles and Practice, 4th edition, Prentice Hall.",
+    "answerable": true
+  },
+  {
+    "question": "Which mandatory non-credit courses must students complete, and in which semesters are they offered?",
+    "difficulty": "hard",
+    "expected_answer": "Sports and Yoga (AU101, Semester I), Environmental Science (AU202, Semester IV), and Indian Constitution (AU301, Semester V).",
+    "answerable": true
+  },
+  {
+    "question": "In the 3-week Student Induction Program, what are the recommended ratios for faculty mentors and senior student buddies to newly admitted students?",
+    "difficulty": "hard",
+    "expected_answer": "1 faculty mentor per 20 students, and 1 senior student buddy per 5 students.",
+    "answerable": true
+  },
+  {
+    "question": "Which professional elective covers Locality Sensitive Hashing (LSH) and Near Neighbor Search in High Dimensional Data?",
+    "difficulty": "hard",
+    "expected_answer": "Mining of Massive Datasets (or Techniques of Data Mining)",
+    "answerable": true
+  },
+  {
+    "question": "For Professional Elective IV in Semester VII, students must choose at least one course from which four areas?",
+    "difficulty": "hard",
+    "expected_answer": "Genetic Algorithms (GA), Hidden Markov Models (HMM), Artificial Neural Networks (ANN), or Support Vector Machines (SVM).",
+    "answerable": true
+  },
+  {
+    "question": "In PC301, which two distributed computing frameworks are explicitly used across the listed practicals?",
+    "difficulty": "hard",
+    "expected_answer": "MapReduce (Hadoop) and Apache Spark",
+    "answerable": true
+  },
+  {
+    "question": "What is the semester tuition fee for the B.Tech in AI and Data Science program?",
+    "difficulty": "unanswerable",
+    "expected_answer": "Not found in the provided document.",
+    "answerable": false
+  },
+  {
+    "question": "What is the minimum attendance percentage required to avoid an FR grade?",
+    "difficulty": "unanswerable",
+    "expected_answer": "Not found in the provided document.",
+    "answerable": false
+  },
+  {
+    "question": "Who is the course instructor assigned to teach PC208 Machine Learning?",
+    "difficulty": "unanswerable",
+    "expected_answer": "Not found in the provided document.",
+    "answerable": false
+  },
+  {
+    "question": "What is the exact exam date for PC305 Applied AI in Semester V?",
+    "difficulty": "unanswerable",
+    "expected_answer": "Not found in the provided document.",
+    "answerable": false
+  },
+  {
+    "question": "Does the syllabus mandate using PyTorch 2.5 or CUDA 12 for deep learning labs?",
+    "difficulty": "unanswerable",
+    "expected_answer": "Not found in the provided document.",
+    "answerable": false
+  }
+]

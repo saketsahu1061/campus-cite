@@ -1,0 +1,26 @@
+[
+  {
+    "question": "How many credits are assigned for English HS102?",
+    "answerable": true
+  },
+  {
+    "question": "What are the objectives of HS202?",
+    "answerable": true
+  },
+  {
+    "question": "Which semester includes course sports and yoga?",
+    "answerable": true
+  },
+  {
+    "question": "What is the semester tuition fee for B.Tech in AI and Data Science?",
+    "answerable": false
+  },
+  {
+    "question": "What is the minimum attendance percentage required to sit for exams?",
+    "answerable": false
+  },
+  {
+    "question": "Who won the IPL in 2025?",
+    "answerable": false
+  }
+]
