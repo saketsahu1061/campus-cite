@@ -18,7 +18,11 @@ Best of all:
 3. **Ask a question.** It searches using two methods at the same time—matching exact words/course codes *and* matching meaning (called **hybrid search**)—then pulls the 5 most relevant notes.
 4. **A safety check runs first.** If nothing in the PDF looks closely related (and there's no exact course code match), it immediately says it couldn't find the answer.
 5. **A small local AI (`phi4-mini`) writes the answer** using *only* those notes, along with the page references.
-
+---
+## Three worst faliure i would fix next :
+1. **Q1, Q3, Q4:** PDF tables got mangled into flat text. **Fix:** Read those tables properly as clean rows so each subject keeps its semester assignment intact.
+2. **Q15:** PC302's book list spilled over onto the next page without its code attached, so the system grabbed another course's Stallings book instead. **Fix:** Carry the course code tag across page breaks.
+3. **Q5, Q8, Q17, Q18 (False refusals):** The 0.70 cutoff was too strict and blocked short, misspelled, and jargon-heavy questions with no course code. **Fix:** Let keyword matches and typo matches pass through, then re-tune the cutoff to be more accurate.
 ---
 
 ## What You Need Before Starting
@@ -154,8 +158,7 @@ We ran a fair comparison changing **only** the search method (old meaning-only `
 | Peak memory used (Python + Ollama) | 3.57 GB | **3.27 GB** |
 
 
-
-For the full grading breakdown, failure examples, and planned next improvements, see `PART_B_REPORT.md`.
+For visual analysis of model report refer to png files in output folder.
 
 ---
 
